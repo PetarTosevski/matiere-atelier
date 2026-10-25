@@ -25,7 +25,7 @@
   --color-on-admin: #f4f0e6; /* text and controls on the admin bar (6.3:1) */
 
   --font-sans: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
   /* Content width; the side gutter sits outside it and scales with the viewport. */
   --container-site: 110rem;
