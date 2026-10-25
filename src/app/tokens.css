@@ -26,6 +26,9 @@
 
   --font-sans: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  /* The Originals title only. */
+  --font-intro: var(--font-caslon-display), ui-serif, Georgia, serif;
+  --font-intro-italic: var(--font-caslon-italic), ui-serif, Georgia, serif;
 
   /* Content width; the side gutter sits outside it and scales with the viewport. */
   --container-site: 110rem;
