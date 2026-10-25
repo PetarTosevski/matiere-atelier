@@ -1,4 +1,4 @@
-import { Karla, Libre_Caslon_Display, Libre_Caslon_Text, Playfair_Display } from "next/font/google";
+import { Karla, Libre_Caslon_Display, Playfair_Display } from "next/font/google";
 
 // Self-hosted at build time by next/font: no request to Google from the
 // visitor's browser. The CSS variables feed --font-sans and --font-serif
@@ -17,19 +17,11 @@ export const playfair = Playfair_Display({
   variable: "--font-playfair",
 });
 
-// Only the Originals title. The Display cut has no italic, so the italic word
-// uses its sister family's italic.
+// Only the Originals title.
 export const caslonDisplay = Libre_Caslon_Display({
   subsets: ["latin", "latin-ext"],
   weight: "400",
   variable: "--font-caslon-display",
 });
 
-export const caslonItalic = Libre_Caslon_Text({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: "italic",
-  variable: "--font-caslon-italic",
-});
-
-export const fontVariables = `${karla.variable} ${playfair.variable} ${caslonDisplay.variable} ${caslonItalic.variable}`;
+export const fontVariables = `${karla.variable} ${playfair.variable} ${caslonDisplay.variable}`;
