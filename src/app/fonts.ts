@@ -1,4 +1,4 @@
-import { Karla, Playfair_Display } from "next/font/google";
+import { Karla, Playfair_Display, Xanh_Mono } from "next/font/google";
 
 // Self-hosted at build time by next/font: no request to Google from the
 // visitor's browser. The CSS variables feed --font-sans and --font-serif
@@ -17,4 +17,12 @@ export const playfair = Playfair_Display({
   variable: "--font-playfair",
 });
 
-export const fontVariables = `${karla.variable} ${playfair.variable}`;
+// Only the Originals title: a free stand-in for Swiss Typefaces' TheW Clan RZA.
+export const xanhMono = Xanh_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-xanh-mono",
+});
+
+export const fontVariables = `${karla.variable} ${playfair.variable} ${xanhMono.variable}`;
