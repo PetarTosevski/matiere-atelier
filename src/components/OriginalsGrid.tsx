@@ -42,7 +42,6 @@ export function OriginalsGrid({
             hover={item.hover}
             dimensions={item.dimensions}
             view={item.view}
-            number={index + 1}
             preload={index < preloadCount}
           />
         </li>

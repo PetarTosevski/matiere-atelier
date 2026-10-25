@@ -68,7 +68,6 @@ function renderComponents(artwork: Artwork, settings: SiteSettings): string {
         hover={artwork.images[1]}
         dimensions={artwork.dimensions}
         view={view}
-        number={1}
       />,
     ),
     render(
@@ -220,7 +219,6 @@ describe("card details", () => {
           hover={artwork.images[1]}
           dimensions={artwork.dimensions}
           view={getPriceView(artwork, shop)}
-          number={1}
         />,
       );
     expect(card(withDetail).match(/<img/g)).toHaveLength(2);

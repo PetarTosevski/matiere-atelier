@@ -13,8 +13,6 @@ type Props = {
   hover?: ArtworkImage;
   dimensions: Dimensions | null;
   view: PriceView;
-  /** Position on the grid, shown as "01", "02"… */
-  number: number;
   preload?: boolean;
 };
 
@@ -31,7 +29,6 @@ export function ArtworkCard({
   hover,
   dimensions,
   view,
-  number,
   preload,
 }: Props) {
   const t = useTranslations("Artwork");
@@ -89,13 +86,7 @@ export function ArtworkCard({
       </div>
 
       <div className="flex flex-col gap-4 border-t border-line pt-5 lg:flex-row lg:items-start lg:gap-6 lg:pt-6 xl:flex-col xl:items-stretch xl:gap-4">
-        <div className="flex flex-1 items-start gap-4">
-          <span
-            aria-hidden="true"
-            className="font-serif text-[2.25rem] leading-[0.9] text-accent italic lg:text-[2.75rem] xl:text-[2.25rem]"
-          >
-            {String(number).padStart(2, "0")}
-          </span>
+        <div className="flex flex-1 items-start">
           <div className="flex min-w-0 flex-col gap-1 lg:gap-1.5">
             <h2
               id={titleId}
