@@ -126,7 +126,7 @@ export function ArtworkCard({
           {/* A visual cue only: the whole card is the link. */}
           <span
             aria-hidden="true"
-            className="button-primary ml-auto whitespace-nowrap group-hover:bg-accent group-hover:text-on-accent lg:ml-0 xl:ml-auto"
+            className="button-primary ml-auto whitespace-nowrap group-hover:opacity-85 lg:ml-0 xl:ml-auto"
           >
             {t("viewPiece")}
           </span>

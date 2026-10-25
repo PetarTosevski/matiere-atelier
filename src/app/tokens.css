@@ -18,6 +18,8 @@
   --color-warn: #e8c27a; /* admin only: "No price set", "Needs attention" (10:1 on panel) */
   --color-field: #1e1b16; /* form field background */
   --color-on-accent: #15130f; /* text and icons on an accent background */
+  --color-button: #efe9df; /* primary buttons: off-white on the dark wall, black in light */
+  --color-on-button: #15130f; /* text on a primary button */
   --color-well: #1a1813; /* admin: the "Add new works" drop area */
   --color-admin: #4f5d2f; /* admin bar and toolbar: olive in both themes */
   --color-on-admin: #f4f0e6; /* text and controls on the admin bar (6.3:1) */
@@ -70,6 +72,8 @@
   --color-warn: #8a5300; /* admin warnings (5.7:1) */
   --color-field: #ffffff;
   --color-on-accent: #f8f3eb; /* on olive (6.5:1) */
+  --color-button: #000000;
+  --color-on-button: #ffffff;
   --color-well: #e6dccd;
 
   --shadow-art: 0 14px 30px rgba(42, 35, 28, 0.16);
