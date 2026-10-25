@@ -58,11 +58,12 @@
  * Light theme ("Warm Linen", Claude Design, adopted 2026-10-12): linen
  * ground, paper-white panels, olive accent. <html data-theme="light"> turns it
  * on; the admin sets the site default and visitors can switch (ThemeToggle).
- * Contrast is measured on the panel (#f8f3eb).
+ * Contrast was measured on the earlier #f8f3eb panel; the off-white ground
+ * (#f9f9f9, 2026-10-25) and white panels give slightly more.
  */
 :root[data-theme="light"] {
-  --color-paper: #eee6da; /* page background, warm linen */
-  --color-panel: #f8f3eb; /* the panel each piece hangs on */
+  --color-paper: #f9f9f9; /* page background, off-white */
+  --color-panel: #ffffff; /* the panel each piece hangs on */
   --color-ink: #2a231c; /* text (14:1) */
   --color-muted: #5e5347; /* secondary text (6.8:1) */
   --color-faint: #6e6356; /* footer text (5.3:1, 4.7:1 on paper) */
