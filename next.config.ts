@@ -15,6 +15,8 @@ const convexHost = (() => {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets `next upgrade` offer security fixes (set by the 16.4.6 security upgrade).
+  experimental: { agentUpgrade: "security" },
   // The admin area is never linked or listed; this keeps it out of search too.
   async headers() {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
