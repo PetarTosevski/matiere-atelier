@@ -153,6 +153,7 @@ src/
     about-form.ts   checks for the About form
     markdown-format.ts  toolbar edits for the description field
     order.ts        compareArtworks(): Originals order, usable in the browser too
+    originals-sort.ts  the visitor's Sort by options for the Originals grid
     admin-hint.ts   adminEditTarget(): where the storefront's Edit link goes from each page
     site-lock.ts    pre-launch lock: SITE_LOCKED, preview token and cookie (used by the proxy)
   data/
@@ -261,6 +262,7 @@ Every component that shows a price, availability, or buy action gets it from `ge
 - Intro: a large serif title, "Originals" (Libre Caslon Display in the text color; 2026-10-25), and a short statement (placeholder until the artist provides text). On desktop the statement sits beside the title.
 - Grid of published artworks ("two-up spreads"): 1 column on phones, 2 from tablet (768 px), 3 from 1280 px (`GRID_CLASS` in `components/grid.ts`, shared with the admin). In three columns the cards are tighter and the covers smaller, and price and "View piece" sit under the title.
 - Each card is a panel: the cover at its own proportions, then title, dimensions and availability, price, and a "View piece" cue. The whole card links to the artwork page; the cue is not a separate button.
+- **Sort by** (2026-12-20, `components/SortableOriginals.tsx`, `lib/originals-sort.ts`): a menu above the grid, in the browser only, so the page stays static. Default (the artist's order), Price low to high and high to low (only offered when at least one piece shows a price; pieces without a visible price go last both ways), Newest works, Oldest works, Availability (available first, sold last). Ties keep the artist's order. It sorts by what the grid already shows, so a hidden price never reaches the browser. The choice isn't remembered.
 - When a piece has a second image, hovering the card (or focusing it with the keyboard) crossfades to it; a close-up of the surface works best. This is a deliberate exception to "no hover animations on every card": it only happens where there is a detail photo, it carries information, and the transition is removed for reduced motion.
 - Ordered by `sortOrder`, then newest first.
 - Empty state with a short line pointing to Commissions or Contact.

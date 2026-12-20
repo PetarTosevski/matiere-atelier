@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { OriginalsGrid } from "@/components/OriginalsGrid";
+import { SortableOriginals } from "@/components/SortableOriginals";
 import { OriginalsIntro } from "@/components/OriginalsIntro";
 import { toLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
@@ -48,7 +48,7 @@ export default async function OriginalsPage({
           })}
         </p>
       ) : (
-        <OriginalsGrid
+        <SortableOriginals
           label={t("listLabel")}
           preloadCount={2}
           items={artworks.map((artwork) => ({
@@ -58,6 +58,7 @@ export default async function OriginalsPage({
             cover: artwork.images[0],
             hover: artwork.images[1],
             dimensions: artwork.dimensions,
+            createdAt: artwork.createdAt,
             view: getPriceView(artwork, settings),
           }))}
         />
