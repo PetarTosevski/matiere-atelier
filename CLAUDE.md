@@ -239,7 +239,7 @@ Every component that shows a price, availability, or buy action gets it from `ge
 ## Phase 1: storefront
 
 ### Layout
-- Header: logo (`public/logo.svg`, a black paint stroke; links to Originals; the header always uses the light palette via `.theme-light`, in dark mode too, so one logo serves both), nav (Originals, Commissions, About, Contact), currency switcher, "Cart (n)" link, "Login" button (or "My account" with a menu once signed in; from 768 px, in the menu below), then the theme toggle at the far right, all in small tracked capitals, with a thin line under the header. Below 768 px the nav collapses into a menu (two-line icon); the header currency switcher and theme toggle show from 1024 px, and are in the menu and footer otherwise.
+- Header: logo (a paint stroke that follows the theme: `public/logo.svg` black in the light theme, `public/logo-white.webp` white in the dark theme, each with a blend mode that drops its flat background; links to Originals; the header uses the page palette in both themes, 2026-12-20), nav (Originals, Commissions, About, Contact), currency switcher, "Cart (n)" link, "Login" button (or "My account" with a menu once signed in; from 768 px, in the menu below), then the theme toggle at the far right, all in small tracked capitals, with a thin line under the header. Below 768 px the nav collapses into a menu (two-line icon); the header currency switcher and theme toggle show from 1024 px, and are in the menu and footer otherwise.
 - Footer: copyright line, Instagram and Contact links and the studio email (`STUDIO_EMAIL`, a mailto link; Instagram URL from config, placeholder for now), currency switcher, theme toggle.
 - No search.
 
