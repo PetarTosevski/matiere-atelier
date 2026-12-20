@@ -63,7 +63,8 @@
  * Contrast was measured on the earlier #f8f3eb panel; the off-white ground
  * (#f9f9f9, 2026-10-25) and white panels give slightly more.
  */
-:root[data-theme="light"] {
+:root[data-theme="light"],
+.theme-light {
   --color-paper: #f9f9f9; /* page background, off-white */
   --color-panel: #ffffff; /* the panel each piece hangs on */
   --color-ink: #2a231c; /* text (14:1) */
