@@ -173,7 +173,7 @@ convex/             Convex schema and functions (database and file storage)
   crons.ts          runs cleanup every 6 hours
 public/
   placeholders/     generated placeholder paintings, until real photos arrive
-  share-image.png   default Open Graph image (defaultShareImage() in lib/metadata.ts); artwork pages use their cover
+  share-image.png   default Open Graph image (the logo stroke over the name on the light ground; npm run brand-images) (defaultShareImage() in lib/metadata.ts); artwork pages use their cover
   email/brush-stroke.png  the olive brush stroke under the confirmation email's heading (npm run brand-images)
 ```
 

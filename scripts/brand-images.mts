@@ -6,7 +6,7 @@
 // brush stroke under the heading of the visitor's confirmation email
 // (public/email/). Run it again after changing the palette in
 // src/app/tokens.css or the site name.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { createElement as h, type ReactNode } from "react";
 import { ImageResponse } from "next/og.js";
 import sharp from "sharp";
@@ -22,6 +22,10 @@ const INK = "#efe9df";
 const MUTED = "#b9b1a4";
 const ACCENT = "#a9b87e";
 const LINE = "#36322a";
+const LIGHT_INK = "#2a231c";
+const LIGHT_MUTED = "#5e5347";
+const LIGHT_LINE = "#ddd2c2";
+const OLIVE_ACCENT = "#4f5d2f";
 const LIGHT_PAPER = "#f9f9f9"; // the light theme's ground, which the header always uses
 
 /** The TTF of one Google Font weight (Satori, behind ImageResponse, can't read woff2). */
@@ -37,6 +41,8 @@ async function googleFont(family: string, spec: string): Promise<ArrayBuffer> {
 const fonts = [
   { name: "Cormorant", data: await googleFont("Cormorant Garamond", "wght@500"), weight: 500 as const, style: "normal" as const },
   { name: "Cormorant", data: await googleFont("Cormorant Garamond", "ital,wght@1,500"), weight: 500 as const, style: "italic" as const },
+  { name: "Playfair", data: await googleFont("Playfair Display", "wght@400"), weight: 400 as const, style: "normal" as const },
+  { name: "Playfair", data: await googleFont("Playfair Display", "ital,wght@1,400"), weight: 400 as const, style: "italic" as const },
   { name: "Karla", data: await googleFont("Karla", "wght@400"), weight: 400 as const, style: "normal" as const },
 ];
 
@@ -74,24 +80,19 @@ await logoIcon("src/app/icon.png", 512, 96, 0.84);
 // iOS rounds the corners itself, so the Apple icon stays square.
 await logoIcon("src/app/apple-icon.png", 180, 0, 0.84);
 
-// Default share image: the name with its last word in the accent, as on the
-// Originals title, and the site description.
+// Default share image: the logo's paint stroke over the name, on the light
+// ground the header uses, with the site description underneath. The text is
+// drawn first; the stroke is multiplied on afterwards (as in logoIcon) so its
+// white drops out.
 const [first, ...rest] = SITE_NAME.split(" ");
+const SHARE = "public/share-image.png";
 await render(
-  "public/share-image.png",
+  SHARE,
   1200,
   630,
   h(
     "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        padding: 48,
-        background: PAPER,
-      },
-    },
+    { style: { width: "100%", height: "100%", display: "flex", padding: 48, background: LIGHT_PAPER } },
     h(
       "div",
       {
@@ -100,22 +101,39 @@ await render(
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          background: PANEL,
-          border: `1px solid ${LINE}`,
+          justifyContent: "flex-end",
+          paddingBottom: 72,
+          background: "#ffffff",
+          border: `1px solid ${LIGHT_LINE}`,
         },
       },
       h(
         "div",
-        { style: { display: "flex", gap: 28, fontFamily: "Cormorant", fontSize: 132, lineHeight: 1, color: INK } },
+        { style: { display: "flex", gap: 24, fontFamily: "Playfair", fontSize: 92, lineHeight: 1, color: LIGHT_INK } },
         h("span", null, first),
-        rest.length > 0 ? h("span", { style: { fontStyle: "italic", color: ACCENT } }, rest.join(" ")) : null,
+        rest.length > 0 ? h("span", { style: { fontStyle: "italic", color: OLIVE_ACCENT } }, rest.join(" ")) : null,
       ),
-      h("div", { style: { width: 96, height: 1, background: LINE, marginTop: 44, marginBottom: 36 } }),
-      h("div", { style: { fontFamily: "Karla", fontSize: 30, color: MUTED } }, description),
+      h("div", { style: { width: 96, height: 1, background: LIGHT_LINE, marginTop: 34, marginBottom: 28 } }),
+      h("div", { style: { fontFamily: "Karla", fontSize: 30, color: LIGHT_MUTED } }, description),
     ),
   ),
 );
+{
+  const { data: stroke } = await sharp(readFileSync("public/logo.svg"), { density: 288 })
+    .trim({ threshold: 40 })
+    .resize({ width: 440, height: 230, fit: "inside" })
+    .modulate({ brightness: 1.08 })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const card = readFileSync(SHARE);
+  const { width = 440 } = await sharp(stroke).metadata();
+  await sharp(card)
+    .composite([{ input: stroke, left: Math.round((1200 - width) / 2), top: 72, blend: "multiply" }])
+    .png({ compressionLevel: 9 })
+    .toFile(SHARE + ".tmp");
+  writeFileSync(SHARE, readFileSync(SHARE + ".tmp"));
+  unlinkSync(SHARE + ".tmp");
+}
 
 // Confirmation email brush stroke: one dry-brush swash in the light theme's
 // olive (emails are light, like most inboxes). Streaky noise cuts the bristle
