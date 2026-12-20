@@ -79,8 +79,11 @@
   font-weight: 600;
   text-align: center;
 
-  &:hover {
-    opacity: 0.85;
+  /* Sage (olive in the light theme) only on hover. */
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 }
 
