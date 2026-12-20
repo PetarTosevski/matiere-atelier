@@ -72,7 +72,7 @@ src/
     not-found.tsx                 404 for requests outside the locale routes
     robots.ts, sitemap.ts         crawlers kept out until ALLOW_INDEXING=true; sitemap lists pages and published artworks (nothing while locked)
     coming-soon/page.tsx          "Opening soon" holding page, own <html>; the proxy rewrites to it while SITE_LOCKED=true
-    icon.png, apple-icon.png      site icons (npm run brand-images)
+    icon.png, apple-icon.png      site icons: the logo on the light ground (npm run brand-images, from public/logo.svg)
     globals.css                   base styles and small utilities
     tokens.css                    design tokens: the one file to change for palette and type
     fonts.ts                      Karla and Playfair Display via next/font

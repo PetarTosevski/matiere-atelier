@@ -1,7 +1,7 @@
 // npm run brand-images
-// Draws the site icon (browser tab), the Apple touch icon and the default
-// share image (links to pages that aren't an artwork) in the site's fonts and
-// dark palette, and writes them as static files: the icons in src/app, the
+// Draws the site icon (browser tab) and the Apple touch icon from the logo
+// (public/logo.svg), and the default share image (links to pages that aren't
+// an artwork) in the site's fonts and dark palette, and writes them as static files: the icons in src/app, the
 // share image in public/ (named in the [locale] layout's metadata), and the
 // brush stroke under the heading of the visitor's confirmation email
 // (public/email/). Run it again after changing the palette in
@@ -22,6 +22,7 @@ const INK = "#efe9df";
 const MUTED = "#b9b1a4";
 const ACCENT = "#a9b87e";
 const LINE = "#36322a";
+const LIGHT_PAPER = "#f9f9f9"; // the light theme's ground, which the header always uses
 
 /** The TTF of one Google Font weight (Satori, behind ImageResponse, can't read woff2). */
 async function googleFont(family: string, spec: string): Promise<ArrayBuffer> {
@@ -45,35 +46,33 @@ async function render(file: string, width: number, height: number, element: Reac
   console.info(`wrote ${file} (${width}×${height})`);
 }
 
-/** The first letter of the name in the accent, on the gallery-wall dark. */
-function monogram(size: number, radius: number) {
-  return h(
-    "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: PAPER,
-        borderRadius: radius,
-        color: ACCENT,
-        fontFamily: "Cormorant",
-        fontSize: size,
-        lineHeight: 1,
-        // Cormorant's capitals sit high in their box; nudge to the optical centre.
-        paddingBottom: size * 0.08,
-      },
-    },
-    SITE_NAME.charAt(0),
-  );
+/**
+ * The logo (public/logo.svg, a black paint stroke on white) centred on the
+ * light header ground, so the one logo works everywhere. Multiply drops the
+ * logo's white; `fill` is the share of the square the stroke may take up.
+ */
+async function logoIcon(file: string, size: number, radius: number, fill: number) {
+  const { data: stroke } = await sharp(readFileSync("public/logo.svg"), { density: 288 })
+    .trim({ threshold: 40 })
+    .resize({ width: Math.round(size * fill), height: Math.round(size * fill), fit: "inside" })
+    .modulate({ brightness: 1.08 })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#fff"/></svg>`;
+  await sharp({ create: { width: size, height: size, channels: 4, background: LIGHT_PAPER } })
+    .composite([
+      { input: stroke, blend: "multiply" },
+      { input: Buffer.from(mask), blend: "dest-in" },
+    ])
+    .png({ compressionLevel: 9 })
+    .toFile(file);
+  console.info(`wrote ${file} (${size}×${size})`);
 }
 
 // Browser tabs: rounded corners, since the tab shows the square as is.
-await render("src/app/icon.png", 512, 512, monogram(400, 96));
+await logoIcon("src/app/icon.png", 512, 96, 0.84);
 // iOS rounds the corners itself, so the Apple icon stays square.
-await render("src/app/apple-icon.png", 180, 180, monogram(140, 0));
+await logoIcon("src/app/apple-icon.png", 180, 0, 0.84);
 
 // Default share image: the name with its last word in the accent, as on the
 // Originals title, and the site description.
