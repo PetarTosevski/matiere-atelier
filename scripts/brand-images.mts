@@ -1,7 +1,7 @@
 // npm run brand-images
 // Draws the site icon (browser tab) and the Apple touch icon from the logo
 // (public/logo.svg), and the default share image (links to pages that aren't
-// an artwork) in the site's fonts and dark palette, and writes them as static files: the icons in src/app, the
+// an artwork) in the site's fonts and light palette, and writes them as static files: the icons in src/app, the
 // share image in public/ (named in the [locale] layout's metadata), and the
 // brush stroke under the heading of the visitor's confirmation email
 // (public/email/). Run it again after changing the palette in
@@ -14,14 +14,7 @@ import { SITE_NAME } from "../src/lib/site.ts";
 
 const messages = JSON.parse(readFileSync("messages/en.json", "utf8"));
 const description: string = messages.Metadata.description;
-
-// From src/app/tokens.css (the dark theme, the default every visitor sees).
-const PAPER = "#15130f";
-const PANEL = "#1e1b16";
-const INK = "#efe9df";
-const MUTED = "#b9b1a4";
-const ACCENT = "#a9b87e";
-const LINE = "#36322a";
+// From src/app/tokens.css (the light theme, which the header and these images use).
 const LIGHT_INK = "#2a231c";
 const LIGHT_MUTED = "#5e5347";
 const LIGHT_LINE = "#ddd2c2";
