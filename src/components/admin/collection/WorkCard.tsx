@@ -63,7 +63,7 @@ export function WorkCard({
     work.priceMode !== "PRICE"
       ? { label: t("displayOnly"), warn: false }
       : !work.amount.trim()
-        ? { label: t("noPrice"), warn: true }
+        ? { label: t("noPrice"), warn: showPrices }
         : amount === null
           ? { label: t("checkPrice"), warn: true }
           : { label: formatPrice(amount, currency, "en"), warn: false };

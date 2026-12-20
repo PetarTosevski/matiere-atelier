@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseArtworkForm, parseCentimetres } from "@/lib/artwork-form";
+import { parseArtworkFields, parseArtworkForm, parseCentimetres } from "@/lib/artwork-form";
 import type { AdminArtwork } from "@/lib/artworks";
 import { amountToInput, convertAmount, parseAmount } from "@/lib/money";
 import { slugify } from "@/lib/slug";
@@ -132,6 +132,20 @@ describe("parseArtworkForm", () => {
       0,
     );
     expect(result).toEqual({ ok: false, errors: { amount: "amountRequired" } });
+  });
+
+  it("lets a piece go live without a price while Show prices is off", () => {
+    const result = parseArtworkFields(
+      {
+        title: "A", slug: "", description: "", priceMode: "PRICE", amount: "", status: "AVAILABLE",
+        published: true, width: "", height: "", images: [{ storageId: "s1", width: 10, height: 10, alt: "" }],
+      },
+      null,
+      0,
+      "EUR",
+      false,
+    );
+    expect(result.ok && result.input.priceAmount).toBeNull();
   });
 
   it("lets a draft wait for its price", () => {

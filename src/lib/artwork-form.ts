@@ -114,6 +114,8 @@ export function parseArtworkFields(
   existing: AdminArtwork | null,
   sortOrder: number,
   currency: string,
+  /** With prices hidden on the whole site, a piece may go live without one. */
+  showPrices = true,
 ): ParsedArtwork {
   const errors: ArtworkFormErrors = {};
   const field = (key: Exclude<keyof ArtworkFields, "published" | "images">) => fields[key];
@@ -149,7 +151,7 @@ export function parseArtworkFields(
     else priceAmount = parsed;
   } else if (priceMode === "PRICE") {
     // A draft may wait for its price ("No price set"); a piece on the site may not.
-    if (fields.published) errors.amount = "amountRequired";
+    if (fields.published && showPrices) errors.amount = "amountRequired";
     else priceAmount = null;
   } else if (existing === null) {
     priceAmount = null;

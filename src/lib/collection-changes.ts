@@ -81,7 +81,7 @@ export function parseCollectionChanges(raw: unknown, saved: AdminArtwork[]): Par
 
   works.forEach((work, index) => {
     const existing = work.id === null ? null : byId.get(work.id)!;
-    const result = parseArtworkFields(work, existing, index + 1, currency);
+    const result = parseArtworkFields(work, existing, index + 1, currency, showPrices);
     if (!result.ok) {
       errors[work.key] = result.errors;
       return;
